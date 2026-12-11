@@ -6,7 +6,7 @@
 
 <h1 align="center">E宝 · Epic 帳號管理器</h1>
 
-<p align="center">把多個 Epic 帳號放進同一個 App，每個帳號都有獨立的登入空間，點選即可切換；本週免費遊戲和每個帳號的領取狀態，一眼看清楚。</p>
+<p align="center">E宝是為 Epic 喜加一而打造的。把多個 Epic 帳號放進同一個 App，每個帳號都有獨立的登入空間，點選即可切換；本週免費遊戲和每個帳號的領取狀態，一眼看清楚。</p>
 
 ![E宝首頁示意](assets/detail-home.png)
 
