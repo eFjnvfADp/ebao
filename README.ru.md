@@ -1,4 +1,4 @@
-<p align="center">[简体中文](README.md) | [繁體中文](README.zh-TW.md) | [English](README.en.md) | [日本語](README.ja.md) | [Русский](README.ru.md)</p>
+<p align="center"><a href="README.md">简体中文</a> | <a href="README.zh-TW.md">繁體中文</a> | <a href="README.en.md">English</a> | <a href="README.ja.md">日本語</a> | <a href="README.ru.md">Русский</a></p>
 
 <p align="center">
   <img src="assets/icon.png" width="128" alt="Значок E宝">
