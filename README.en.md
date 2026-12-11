@@ -6,7 +6,7 @@
 
 <h1 align="center">E宝 · Epic Account Manager</h1>
 
-<p align="center">Keep multiple Epic accounts in one app, each with its own login session. Switch with a tap, and see this week's free games and every account's claim status at a glance.</p>
+<p align="center">E宝 is built for claiming Epic's free games. Keep multiple Epic accounts in one app, each with its own login session. Switch with a tap, and see this week's free games and every account's claim status at a glance.</p>
 
 ![E宝 home screen](assets/detail-home.png)
 
