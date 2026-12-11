@@ -6,7 +6,7 @@
 
 <h1 align="center">E宝 · Epic 账号管理器</h1>
 
-<p align="center">把多个 Epic 账号放进一个 App，每个账号独立登录空间，点选切换；本周免费游戏和每个账号的领取状态，一眼看清。</p>
+<p align="center">E宝是为 Epic 喜加一而打造的。把多个 Epic 账号放进一个 App，每个账号独立登录空间，点选切换；本周免费游戏和每个账号的领取状态，一眼看清。</p>
 
 ![E宝首页示意](assets/detail-home.png)
 
