@@ -8,6 +8,8 @@
 
 <p align="center">E宝是為 Epic 喜加一而打造的。把多個 Epic 帳號放進同一個 App，每個帳號都有獨立的登入空間，點選即可切換；本週免費遊戲和每個帳號的領取狀態，一眼看清楚。</p>
 
+<p align="center"><a href="https://ebao-stats.ebao-app.workers.dev/public"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Febao-stats.ebao-app.workers.dev%2Fpublic&query=%24.total&label=%E8%A3%9D%E6%A9%9F%E9%87%8F&color=0078F2" alt="裝機量"></a></p>
+
 ![E宝首頁示意](assets/detail-home.png)
 
 ![E宝功能一覽](assets/detail-features.png)
