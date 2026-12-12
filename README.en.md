@@ -24,7 +24,7 @@
 - **Proxy settings**: Enter your own SOCKS5 / HTTP proxy. Authorization, the store, and status checks all go through the proxy, with a connection test included. The configuration is stored only on your device.
 - **Beginner guide**: A step-by-step highlighted walkthrough on first launch, which you can replay anytime from Settings.
 - **In-app updates**: Checks GitHub for the latest version on launch, or check manually from the About page, then download and install within the app.
-- **Fully local**: No cookies, tokens, or account data are uploaded. No servers, no analytics reporting.
+- **Account data stays local**: No cookies, tokens, or account data are uploaded. There is also anonymous install statistics (a random ID plus the version number, can be turned off in Settings), with no account, email, or device information.
 
 ## Download & Install
 
@@ -109,9 +109,10 @@ Account data is stored only on your device and doesn't sync with your account. O
 
 ## Data & Privacy
 
-- E宝 **does not upload any of your cookies, tokens, or account data**. It has no servers of its own and no analytics reporting.
+- E宝 **does not upload any of your cookies, tokens, or account data**; account data is stored only on your device.
+- **Anonymous install statistics**: To count installs and version distribution, the app reports a randomly generated ID and the current version number. It includes no account, email, device information, or anything else that could identify you. If you would rather not take part, you can turn it off in Settings.
 - Login sessions (cookies) are stored only on your device, in each account's own separate space. Authorization tokens are encrypted with the system keystore (Android Keystore) and stored on your device. E宝 never sees or stores your Epic password.
-- Network requests go only to Epic's official domains (login, store, status checks) and GitHub (checking for updates and downloading update packages). It connects to no other servers. Any proxy in Proxy Settings is your own, and its configuration is stored only on your device.
+- Network requests go to Epic's official domains (login, store, status checks), GitHub (checking for updates and downloading update packages), and the anonymous install statistics service (random ID and version number only). It connects to no other servers. Any proxy in Proxy Settings is your own, and its configuration is stored only on your device.
 - Uninstalling the app deletes all local data.
 
 ## Risks
