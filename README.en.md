@@ -26,6 +26,15 @@
 - **Proxy settings**: Enter your own SOCKS5 / HTTP proxy. Authorization, the store, and status checks all go through the proxy, with a connection test included. The configuration is stored only on your device.
 - **Beginner guide**: A step-by-step highlighted walkthrough on first launch, which you can replay anytime from Settings.
 - **In-app updates**: Checks GitHub for the latest version on launch, or check manually from the About page, then download and install within the app.
+- **Claim one by one**: When some accounts haven't claimed yet, a "Claim one by one" button appears on the home screen. It walks you through each unclaimed account's store in order — claim manually, tap "Next unclaimed", and continue without hunting through the list.
+- **Multiple free games**: When two games are free in the same week, the carousel shows each one with numbering, claim status is checked per game and combined, and the card detail names which game is unclaimed or region-blocked.
+- **Game library**: "Game Library" on the home screen opens an account list; tap any account to view its library (separate launcher authorization, or via transaction history), with search and sorting.
+- **Account health check**: One tap on the home screen checks every account's login session; tap an expired account to re-authorize it.
+- **Mystery game alerts & unclaimed reminders**: Starting 1 hour before a mystery game is revealed, the app checks frequently and notifies you as soon as the real title appears; if accounts still haven't claimed before the weekly deadline, you'll get an advance reminder (lead time selectable).
+- **Encrypted backup & restore**: Export a backup file encrypted with your own password (accounts, login credentials, settings, and proxy) from Settings, and import it on a new phone to restore everything. A forgotten password cannot be recovered, and manually logged-in accounts need to sign in again after restore.
+- **Home screen widgets**: Four styles (text, cover art, and dual-game at 4×2, plus a small 2×2) showing this week's free game, countdown, and unclaimed count. Add them in one tap from Settings → Widgets.
+- **Floating gradient header**: Page headers float with a gradient fade as content scrolls underneath; no scrollbars anywhere in the app.
+- **Help & feedback**: Built-in FAQ and feedback channels (community group, release channel, GitHub Issues) on the About page, along with the user agreement, privacy policy, and the two information lists.
 - **Account data stays local**: No cookies, tokens, or account data are uploaded. There is also anonymous install statistics (a random ID plus the version number, can be turned off in Settings), with no account, email, or device information.
 
 ## Download & Install
@@ -40,7 +49,7 @@
 
 ### First launch
 
-The first time you open the app after installing, you'll see the user notice. Scroll to the bottom, wait 3 seconds, then tap "I have read and agree" to enter the app. Tapping "Disagree" exits the app immediately. You can view the notice again anytime from the About page, and it won't pop up again after updates. About 1 second after you agree, the beginner guide appears, walking through the main features step by step with highlights. You can skip it, and replay it later from Settings → Beginner Guide.
+On first launch you'll see the User Agreement & Privacy Policy. Scroll to the bottom, wait 3 seconds, then tap "Agree and continue" to enter the app. Tapping "Disagree" exits immediately. The agreement, privacy policy, personal information collection list, and third-party sharing list can be re-read anytime from the About page, and won't pop up again after updates. About 1 second after agreeing, a step-by-step highlighted beginner guide appears (skippable); replay it anytime from Settings → Beginner Guide.
 
 ### Adding an account
 
@@ -82,6 +91,10 @@ Tap "Settings" in the top-right corner of the home screen:
 - **Language**: Follow the system language or manually choose one of the five languages. Your choice takes effect immediately, and the store pages switch language in sync.
 - **Beginner Guide**: Replay the step-by-step highlighted guide.
 - **Proxy Settings**: Enter your own SOCKS5 / HTTP proxy (address, port, username, password). Tap "Test Connection" first to make sure it works, then turn on the switch. Once enabled, the authorization page, store pages, status checks, and updates all go through the proxy; turn it off to return to a direct connection. The configuration is stored only on your device, with the password encrypted. Note: with a proxy that requires a username and password, the web pages may not load — a passwordless proxy or one with IP allowlisting is recommended.
+- **Mystery game alerts / Unclaimed reminder**: Switches and reminder lead time (6 / 12 / 24 / 48 hours).
+- **Anonymous statistics**: Switch; turning it off stops reporting the random ID and version number.
+- **Backup & restore**: Export / import a password-encrypted backup file to restore all accounts and settings on a new phone.
+- **Widgets**: Add any of the four widget styles to your home screen in one tap, with placed counts shown.
 
 ### Checking for updates
 
@@ -107,7 +120,7 @@ Epic checkout looks at both the account region and the region of your current ne
 The authorization token renews automatically, so normal use doesn't require signing in repeatedly. If a card says you need to sign in again, long-press the card and tap "Re-authorize." If entering an account says the login session is incomplete, tap "Manual Login" to sign in once, and you'll stay signed in after that.
 
 **What if I get a new phone?**
-Account data is stored only on your device and doesn't sync with your account. On the new phone, install E宝 again and add and authorize each account. The games in your Epic accounts are not affected.
+Export an encrypted backup from Settings → Backup & restore on the old phone, then install E宝 on the new phone, import the file, and enter your password to restore accounts and settings. Manually logged-in accounts need to sign in once more after restore. Without a backup, just add and authorize each account again — the games in your Epic accounts are unaffected.
 
 ## Data & Privacy
 
@@ -117,6 +130,7 @@ Account data is stored only on your device and doesn't sync with your account. O
 - Network requests go to Epic's official domains (login, store, status checks), GitHub (checking for updates and downloading update packages), and the anonymous install statistics service (random ID and version number only). It connects to no other servers. Any proxy in Proxy Settings is your own, and its configuration is stored only on your device.
 - Uninstalling the app deletes all local data.
 
+- Full text of the user agreement and privacy policy: [docs/privacy.md](docs/privacy.md) (Simplified Chinese), plus the [personal information collection list](docs/personal-info-collection.md) and [third-party sharing list](docs/third-party-sharing.md); also viewable in the app under About.
 ## Risks
 
 - Using multiple Epic accounts may violate Epic's Terms of Service, and your accounts could be restricted or banned. Assess the risk yourself; you bear the consequences.
@@ -129,6 +143,7 @@ Account data is stored only on your device and doesn't sync with your account. O
 
 - Release channel: https://t.me/jieximy
 - Community group: http://t.me/jieximy1
+- Report issues: https://github.com/eFjnvfADp/ebao/issues (also reachable in the app via About → Help & feedback)
 - Author: 桀翕
 
 ## Disclaimer
