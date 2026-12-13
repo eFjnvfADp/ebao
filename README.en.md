@@ -8,7 +8,7 @@
 
 <p align="center">E宝 is built for claiming Epic's free games. Keep multiple Epic accounts in one app, each with its own login session. Switch with a tap, and see this week's free games and every account's claim status at a glance.</p>
 
-<p align="center"><a href="https://ebao-stats.ebao-app.workers.dev/public"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Febao-stats.ebao-app.workers.dev%2Fpublic&query=%24.total&label=installs&color=0078F2" alt="installs"></a> <a href="https://github.com/eFjnvfADp/ebao/releases"><img src="https://ebao-stats.ebao-app.workers.dev/downloads.svg?label=downloads" alt="downloads"></a> <a href="https://ebao-stats.ebao-app.workers.dev/public"><img src="https://ebao-stats.ebao-app.workers.dev/views.svg?label=views&v=2" alt="views"></a></p>
+<p align="center"><a href="https://ebao-stats.ebao-app.workers.dev/public"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Febao-stats.ebao-app.workers.dev%2Fpublic&query=%24.total&label=installs&color=0078F2" alt="installs"></a> <a href="https://github.com/eFjnvfADp/ebao/releases"><img src="https://ebao-stats.ebao-app.workers.dev/downloads.svg?label=downloads" alt="downloads"></a> <a href="https://ebao-stats.ebao-app.workers.dev/public"><img src="https://ebao-stats.ebao-app.workers.dev/views.svg?label=views&v=3" alt="views"></a></p>
 
 ![E宝 home screen](assets/detail-home.png)
 
