@@ -10,11 +10,11 @@
 
 <p align="center"><a href="https://ebao-stats.ebao-app.workers.dev/public"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Febao-stats.ebao-app.workers.dev%2Fpublic&query=%24.total&label=%E8%A3%9D%E6%A9%9F%E9%87%8F&color=0078F2" alt="裝機量"></a> <a href="https://github.com/eFjnvfADp/ebao/releases"><img src="https://ebao-stats.ebao-app.workers.dev/downloads.svg?label=%E4%B8%8B%E8%BC%89%E9%87%8F" alt="下載量"></a> <a href="https://ebao-stats.ebao-app.workers.dev/public"><img src="https://ebao-stats.ebao-app.workers.dev/views.svg?label=%E7%80%8F%E8%A6%BD%E9%87%8F&v=3" alt="瀏覽量"></a></p>
 
-![E宝首頁示意](assets/detail-home.png)
+![E宝首頁示意](assets/detail-home-zh-TW.png)
 
-![E宝功能一覽](assets/detail-features.png)
+![E宝功能一覽](assets/detail-features-zh-TW.png)
 
-![E宝更多頁面](assets/detail-more.png)
+![E宝更多頁面](assets/detail-more-zh-TW.png)
 
 ## 功能
 
