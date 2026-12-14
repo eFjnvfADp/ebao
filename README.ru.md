@@ -10,11 +10,11 @@
 
 <p align="center"><a href="https://ebao-stats.ebao-app.workers.dev/public"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Febao-stats.ebao-app.workers.dev%2Fpublic&query=%24.total&label=%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BE%D0%BA&color=0078F2" alt="установок"></a> <a href="https://github.com/eFjnvfADp/ebao/releases"><img src="https://ebao-stats.ebao-app.workers.dev/downloads.svg?label=%D0%B7%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BE%D0%BA" alt="загрузок"></a> <a href="https://ebao-stats.ebao-app.workers.dev/public"><img src="https://ebao-stats.ebao-app.workers.dev/views.svg?label=%D0%BF%D1%80%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%BE%D0%B2&v=3" alt="просмотров"></a></p>
 
-![Главный экран E宝](assets/detail-home.png)
+![Главный экран E宝](assets/detail-home-ru.png)
 
-![Обзор возможностей E宝](assets/detail-features.png)
+![Обзор возможностей E宝](assets/detail-features-ru.png)
 
-![Другие экраны E宝](assets/detail-more.png)
+![Другие экраны E宝](assets/detail-more-ru.png)
 
 ## Возможности
 
