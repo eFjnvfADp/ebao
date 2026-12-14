@@ -14,6 +14,8 @@
 
 ![E宝 feature overview](assets/detail-features.png)
 
+![E宝 more screens](assets/detail-more.png)
+
 ## Features
 
 - **Separate login space for each account**: Every account has its own login session. Switch with a tap — no repeated sign-outs and sign-ins, and accounts never get mixed up.
