@@ -14,6 +14,8 @@
 
 ![E宝功能一覽](assets/detail-features.png)
 
+![E宝更多頁面](assets/detail-more.png)
+
 ## 功能
 
 - **多帳號獨立登入空間**：每個帳號一份獨立的登入狀態，點選即可切換，不用反覆登出、登入，彼此互不干擾。
