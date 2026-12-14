@@ -14,6 +14,8 @@
 
 ![E宝功能一览](assets/detail-features.png)
 
+![E宝更多页面](assets/detail-more.png)
+
 ## 功能
 
 - **多账号独立登录空间**：每个账号一份独立登录态，点选切换，不用反复退出登录，互不串号。
