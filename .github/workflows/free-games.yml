@@ -1,0 +1,64 @@
+name: 更新本周免费游戏数据
+
+# 每 6 小时抓一次 Epic freeGamesPromotions，写 free-games.json 并提交回仓库，
+# 供 E宝 App 读取（App 侧以 fetchedAt 判断新鲜度，过期则回退直连 Epic）。
+# 也可以在 Actions 页面手动触发（workflow_dispatch）。
+on:
+  schedule:
+    # UTC；避开整点高峰，分钟错开到 17 分。
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+# 只需要把数据文件提交回本仓库。
+permissions:
+  contents: write
+
+# 同一时间只跑一个抓取，避免两个 run 互相覆盖 free-games.json；
+# 后到的排队等前一个结束，不取消正在跑的。
+concurrency:
+  group: free-games
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 抓取 Epic 本周免费游戏
+        run: python3 .github/scripts/fetch_free_games.py --output free-games.json
+
+      - name: 提交数据文件（无变化则跳过）
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add free-games.json
+          if git diff --cached --quiet; then
+            echo "free-games.json 无变化，跳过提交。"
+            exit 0
+          fi
+          git commit -m "更新本周免费游戏数据"
+          # 推送期间若有人先推了新提交，rebase 后重试（最多 3 次）。
+          # free-games.json 冲突时保留本次刚抓到的数据（rebase 中
+          # --theirs 是正在重放的本次提交）。
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:${BRANCH}"; then
+              echo "已推送（第 ${attempt} 次尝试）。"
+              exit 0
+            fi
+            echo "推送被拒，拉取远端并 rebase 后重试……"
+            git fetch origin "${BRANCH}"
+            if ! git rebase "origin/${BRANCH}"; then
+              git checkout --theirs free-games.json
+              git add free-games.json
+              GIT_EDITOR=true git rebase --continue
+            fi
+            sleep $((attempt * 5))
+          done
+          echo "推送失败：重试 3 次仍未成功。" >&2
+          exit 1
