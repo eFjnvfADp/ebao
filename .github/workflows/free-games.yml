@@ -1,23 +1,31 @@
 name: 更新本周免费游戏数据
 
-# 每 15 分钟抓一次 Epic freeGamesPromotions，与仓库现有 free-games.json
-# 比对：促销内容没变就不写文件、不提交（fetchedAt 不刷），变了才写新
-# fetchedAt 并提交。这样换游戏/神秘游戏揭晓后最多约 15 分钟仓库更新，
-# 又不会每 15 分钟刷一个提交。GitHub cron 不能按倒计时动态排程，
-# 高频轮询 + 内容比对就是贴合边界的办法；App 侧另有跨促销边界
-# 回退直连，边界时刻打开不会读旧数据。
-# 也可以在 Actions 页面手动触发（workflow_dispatch）。
+# 定点抓取，不常驻轮询：每小时醒一次，脚本读现有 free-games.json
+# 里的促销开始/结束时间算抓取点——边界后 1 分钟抓，神秘游戏另在
+# 开始前 60 分钟、5 分钟各抓一次揭晓真名，开始后 1 分钟再抓。
+# 抓取点在未来 65 分钟内就 sleep 等到点抓（一次 run 可覆盖
+# S-60 -> S-5 -> S+1，每次写文件立即提交）；还远就直接退出，
+# 不请求 Epic。内容没变不写文件、不提交。
+# 也可以在 Actions 页面手动触发（workflow_dispatch，force 立即抓）。
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    # 每小时 :57 醒：促销边界通常在整点，S-60 抓取点在边界前
+    # 一小时整点，:57 醒来时它在 63 分钟后，落在 65 分钟窗口内。
+    - cron: "57 * * * *"
   workflow_dispatch:
+    inputs:
+      force:
+        description: "立即抓取（不等排程）"
+        type: boolean
+        default: false
 
 # 只需要把数据文件提交回本仓库。
 permissions:
   contents: write
 
 # 同一时间只跑一个抓取，避免两个 run 互相覆盖 free-games.json；
-# 后到的排队等前一个结束，不取消正在跑的。
+# 后到的排队等前一个结束，不取消正在跑的（正在 sleep 等边界的
+# run 不能被取消，否则错过抓取点）。
 concurrency:
   group: free-games
   cancel-in-progress: false
@@ -25,43 +33,21 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # 一次 run 最长要 sleep 覆盖 S-60 到 S+1（约 64 分钟）加抓取。
+    timeout-minutes: 140
     steps:
       - name: 检出仓库
         uses: actions/checkout@v4
 
-      - name: 抓取 Epic 本周免费游戏
-        run: python3 .github/scripts/fetch_free_games.py --output free-games.json
-
-      - name: 提交数据文件（无变化则跳过）
+      - name: 按促销边界定点抓取
         env:
           BRANCH: ${{ github.ref_name }}
+          FORCE: ${{ inputs.force }}
         run: |
-          set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add free-games.json
-          if git diff --cached --quiet; then
-            echo "free-games.json 无变化，跳过提交。"
-            exit 0
+          if [ "$FORCE" = "true" ]; then
+            python3 .github/scripts/fetch_free_games.py \
+              --output free-games.json --force --commit "$BRANCH"
+          else
+            python3 .github/scripts/fetch_free_games.py \
+              --output free-games.json --commit "$BRANCH"
           fi
-          git commit -m "更新本周免费游戏数据"
-          # 推送期间若有人先推了新提交，rebase 后重试（最多 3 次）。
-          # free-games.json 冲突时保留本次刚抓到的数据（rebase 中
-          # --theirs 是正在重放的本次提交）。
-          for attempt in 1 2 3; do
-            if git push origin "HEAD:${BRANCH}"; then
-              echo "已推送（第 ${attempt} 次尝试）。"
-              exit 0
-            fi
-            echo "推送被拒，拉取远端并 rebase 后重试……"
-            git fetch origin "${BRANCH}"
-            if ! git rebase "origin/${BRANCH}"; then
-              git checkout --theirs free-games.json
-              git add free-games.json
-              GIT_EDITOR=true git rebase --continue
-            fi
-            sleep $((attempt * 5))
-          done
-          echo "推送失败：重试 3 次仍未成功。" >&2
-          exit 1
