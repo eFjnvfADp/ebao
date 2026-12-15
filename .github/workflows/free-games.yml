@@ -1,12 +1,15 @@
 name: 更新本周免费游戏数据
 
-# 每 6 小时抓一次 Epic freeGamesPromotions，写 free-games.json 并提交回仓库，
-# 供 E宝 App 读取（App 侧以 fetchedAt 判断新鲜度，过期则回退直连 Epic）。
+# 每 15 分钟抓一次 Epic freeGamesPromotions，与仓库现有 free-games.json
+# 比对：促销内容没变就不写文件、不提交（fetchedAt 不刷），变了才写新
+# fetchedAt 并提交。这样换游戏/神秘游戏揭晓后最多约 15 分钟仓库更新，
+# 又不会每 15 分钟刷一个提交。GitHub cron 不能按倒计时动态排程，
+# 高频轮询 + 内容比对就是贴合边界的办法；App 侧另有跨促销边界
+# 回退直连，边界时刻打开不会读旧数据。
 # 也可以在 Actions 页面手动触发（workflow_dispatch）。
 on:
   schedule:
-    # UTC；避开整点高峰，分钟错开到 17 分。
-    - cron: "17 */6 * * *"
+    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 # 只需要把数据文件提交回本仓库。
