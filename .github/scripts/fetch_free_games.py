@@ -20,9 +20,19 @@ Output format (free-games.json):
 The app can hand `promotions` to the same parsing code it uses for a
 direct Epic response (data.Catalog.searchStore.elements[].promotions...).
 
+The workflow polls every 15 minutes so a game change / mystery reveal
+lands in the repo within ~15 minutes, but this script only rewrites
+the file when the promotions content actually changed (fetchedAt is
+not refreshed on a no-change poll, so no commit is produced). One
+exception: if a promotion start/end boundary has passed since the
+stored fetchedAt, the file is rewritten even for identical content,
+because the app treats a snapshot straddling a boundary as stale and
+would otherwise fall back to direct Epic forever.
+
 Standard library only; no credentials involved (public endpoint).
 """
 import argparse
+import datetime
 import json
 import os
 import sys
@@ -103,6 +113,48 @@ def summarize(elements, now_ms):
     return lines
 
 
+def parse_iso_ms(value):
+    if not isinstance(value, str) or not value:
+        return None
+    try:
+        dt = datetime.datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=datetime.timezone.utc)
+    return int(dt.timestamp() * 1000)
+
+
+def boundary_crossed(elements, fetched_at, now_ms):
+    """True when a free offer started/ended in (fetched_at, now_ms]."""
+    for el in elements:
+        if not isinstance(el, dict):
+            continue
+        promos = el.get("promotions") or {}
+        for key in ("promotionalOffers", "upcomingPromotionalOffers"):
+            for group in promos.get(key) or []:
+                for offer in (group or {}).get("promotionalOffers") or []:
+                    discount = (offer.get("discountSetting") or {}).get(
+                        "discountPercentage"
+                    )
+                    if discount != 0:
+                        continue
+                    for field in ("startDate", "endDate"):
+                        boundary = parse_iso_ms(offer.get(field))
+                        if boundary is not None and fetched_at < boundary <= now_ms:
+                            return True
+    return False
+
+
+def load_existing(output):
+    try:
+        with open(output, encoding="utf-8") as fh:
+            existing = json.load(fh)
+        return existing if isinstance(existing, dict) else None
+    except (OSError, ValueError):
+        return None
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -124,6 +176,27 @@ def main():
     promotions = fetch(locale, country)
     elements = validate(promotions)
     fetched_at = int(time.time() * 1000)
+    output = os.path.abspath(args.output)
+
+    existing = load_existing(output)
+    if (
+        existing is not None
+        and existing.get("locale") == locale
+        and existing.get("country") == country
+        and existing.get("promotions") == promotions
+    ):
+        old_fetched_at = existing.get("fetchedAt")
+        if not (
+            isinstance(old_fetched_at, (int, float))
+            and boundary_crossed(elements, old_fetched_at, fetched_at)
+        ):
+            print(f"unchanged: promotions identical to {output}, "
+                  "not rewriting (fetchedAt kept)")
+            for line in summarize(elements, fetched_at):
+                print(" ", line)
+            return 0
+        print("content unchanged but a promotion boundary passed since "
+              "fetchedAt; refreshing fetchedAt")
 
     payload = {
         "fetchedAt": fetched_at,
@@ -131,7 +204,6 @@ def main():
         "country": country,
         "promotions": promotions,
     }
-    output = os.path.abspath(args.output)
     os.makedirs(os.path.dirname(output), exist_ok=True)
     tmp = output + ".tmp"
     with open(tmp, "w", encoding="utf-8") as fh:
