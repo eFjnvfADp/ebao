@@ -27,7 +27,7 @@
 - **Multiple languages**: Five languages — 简体中文, 繁體中文, English, 日本語, and Русский — with an option to follow the system language. The store pages switch language in sync.
 - **Proxy settings**: Enter your own SOCKS5 / HTTP proxy. Authorization, the store, and status checks all go through the proxy, with a connection test included. The configuration is stored only on your device.
 - **Beginner guide**: A step-by-step highlighted walkthrough on first launch, which you can replay anytime from Settings.
-- **In-app updates**: Checks GitHub for the latest version on launch, or check manually from the About page, then download and install within the app.
+- **In-app updates**: Checks for a new version on launch, or check manually from the About page, then download and install within the app.
 - **Claim one by one**: When some accounts haven't claimed yet, a "Claim one by one" button appears on the home screen. It walks you through each unclaimed account's store in order — claim manually, tap "Next unclaimed", and continue without hunting through the list.
 - **Multiple free games**: When two games are free in the same week, the carousel shows each one with numbering, claim status is checked per game and combined, and the card detail names which game is unclaimed or region-blocked.
 - **Game library**: "Game Library" on the home screen opens an account list; tap any account to view its library (separate launcher authorization, or via transaction history), with search and sorting.
@@ -38,7 +38,7 @@
 - **Floating gradient header**: Page headers float with a gradient fade as content scrolls underneath; no scrollbars anywhere in the app.
 - **Help & feedback**: Built-in FAQ and feedback channels (community group, release channel, GitHub Issues) on the About page, along with the user agreement, privacy policy, and the two information lists.
 - **Game details**: Tap the home carousel to see cover art, original price, release info, genres, and free-period times.
-- **Repository data**: Free-game data is read first from a public file updated on schedule in the GitHub repository, fetched around start/end times and mystery-game reveals; stale data falls back to Epic's official API.
+- **Direct loading**: Free-game data is fetched directly from Epic's official API; the home screen shows the last cache first and refreshes in the background without blocking the account list.
 - **Token keepalive**: Authorization tokens renew automatically in the background; expired accounts can usually recover from the signed-in session without a password. Allow background activity/auto-start for E宝.
 - **Diagnostic log**: Double-tap “Epic Account Manager” on the About page; contains no tokens, passwords, or full emails, and can be copied or exported.
 - **Liquid-glass UI**: Deep blue-purple gradient with frosted-glass cards and capsule buttons.
@@ -135,7 +135,7 @@ Export an encrypted backup from Settings → Backup & restore on the old phone, 
 - E宝 **does not upload any of your cookies, tokens, or account data**; account data is stored only on your device.
 - **Anonymous install statistics**: To count installs and version distribution, the app reports a randomly generated ID and the current version number. It includes no account, email, device information, or anything else that could identify you. If you would rather not take part, you can turn it off in Settings.
 - Login sessions (cookies) are stored only on your device, in each account's own separate space. Authorization tokens are encrypted with the system keystore (Android Keystore) and stored on your device. E宝 never sees or stores your Epic password.
-- Network requests go to Epic's official domains (login, store, status checks), GitHub (checking for updates and downloading update packages), and the anonymous install statistics service (random ID and version number only). It connects to no other servers. Any proxy in Proxy Settings is your own, and its configuration is stored only on your device.
+- Network requests go to Epic's official domains (login, store, status checks), the self-hosted update and anonymous install statistics service (Cloudflare; statistics are random ID and version number only), and GitHub (update-info fallback channel and update package downloads). It connects to no other servers. Any proxy in Proxy Settings is your own, and its configuration is stored only on your device.
 - Uninstalling the app deletes all local data.
 
 - Full text of the user agreement and privacy policy: [docs/privacy.md](docs/privacy.md) (Simplified Chinese), plus the [personal information collection list](docs/personal-info-collection.md) and [third-party sharing list](docs/third-party-sharing.md); also viewable in the app under About.
