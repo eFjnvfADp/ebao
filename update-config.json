@@ -1,1 +1,14 @@
-{"min_version_code": 28, "force_latest": false}
+{
+  "min_version_code": 110,
+  "force_latest": false,
+  "major_version_code": 110,
+  "latest": {
+    "version": "1.1",
+    "tag": "v1.1",
+    "version_code": 110,
+    "apk_url": "https://github.com/eFjnvfADp/ebao/releases/download/v1.1/ebao-v1.1.apk",
+    "apk_size": 1885185,
+    "html_url": "https://github.com/eFjnvfADp/ebao/releases/tag/v1.1",
+    "notes": "E宝 v1.1 更新\n\n【重大更新】\n- 授权保活重大升级：账号授权会自动续期，不用再反复重新登录；已过期的账号进一次即可恢复\n- 界面重大升级：全 App 液态玻璃质感，深蓝紫渐变底\n\n新增：\n- 点轮播图看游戏详情\n- 首页轮播先显示缓存、直连 Epic 刷新\n- 重大更新有专门提示和日志\n- 诊断日志：关于页双击「Epic 账号管理器」打开\n\n修复：\n- 手动登录黑屏卡死、登录完不跳转\n- 账号页里也能重新授权，不用只靠长按卡片\n- 已登录还误报「登录态无效」\n- 游戏库部分游戏显示乱码名字、没有封面\n\n提示：为保证授权自动续期，请允许 E宝 后台活动和自启动。\n\n安装：下载下方 APK 直接安装（Android 8.0+），覆盖安装保留账号数据；旧版本也可在应用内检查更新。\n如授权页面打不开或无法添加账号，请开启 VPN 或加速器代理后重试，或在设置里填写自己的代理。\n\n---\n\nE宝 v1.1 update\n\n[Major update]\n- Authorization keep-alive major upgrade: account authorization now renews automatically, no more repeated re-logins; expired accounts recover by opening them once\n- Interface major upgrade: liquid-glass look across the whole app, deep blue-purple gradient background\n\nNew:\n- Tap the carousel to see game details\n- Home carousel shows cache first and refreshes directly from Epic\n- Major updates now have a dedicated badge and notes\n- Diagnostic log: double-tap \"Epic Account Manager\" on the About page\n\nFixes:\n- Manual login black screen and not returning after sign-in\n- Re-authorize from inside the account page, not only by long-pressing the card\n- False \"sign-in invalid\" warning after a successful sign-in\n- Some library games showing garbled names without covers\n\nTip: to keep authorization renewing automatically, please allow E宝 to run in the background and auto-start.\n\nInstall: download the APK below (Android 8.0+). Installing over the old version keeps your accounts and sign-in state; older versions can also update in-app.\nIf the authorization page won't open or you can't add an account, enable a VPN/accelerator and retry, or enter your own proxy in Settings.\n\n发布频道 / Channel：https://t.me/jieximy\n交流群 / Group：http://t.me/jieximy1\n作者 / Author：桀翕"
+  }
+}
