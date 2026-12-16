@@ -37,6 +37,12 @@
 - **Home screen widgets**: Four styles (text, cover art, and dual-game at 4×2, plus a small 2×2) showing this week's free game, countdown, and unclaimed count. Add them in one tap from Settings → Widgets.
 - **Floating gradient header**: Page headers float with a gradient fade as content scrolls underneath; no scrollbars anywhere in the app.
 - **Help & feedback**: Built-in FAQ and feedback channels (community group, release channel, GitHub Issues) on the About page, along with the user agreement, privacy policy, and the two information lists.
+- **Game details**: Tap the home carousel to see cover art, original price, release info, genres, and free-period times.
+- **Repository data**: Free-game data is read first from a public file updated on schedule in the GitHub repository, fetched around start/end times and mystery-game reveals; stale data falls back to Epic's official API.
+- **Token keepalive**: Authorization tokens renew automatically in the background; expired accounts can usually recover from the signed-in session without a password. Allow background activity/auto-start for E宝.
+- **Diagnostic log**: Double-tap “Epic Account Manager” on the About page; contains no tokens, passwords, or full emails, and can be copied or exported.
+- **Liquid-glass UI**: Deep blue-purple gradient with frosted-glass cards and capsule buttons.
+- **Major-update notice**: Major releases show a “Major update” badge and a dedicated notes section in the update dialog.
 - **Account data stays local**: No cookies, tokens, or account data are uploaded. There is also anonymous install statistics (a random ID plus the version number, can be turned off in Settings), with no account, email, or device information.
 
 ## Download & Install
